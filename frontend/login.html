@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Insightia — Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #E6EEF5;
+      --sidebar: #D0DCE8;
+      --card: #ffffff;
+      --accent: #A78BFA;
+      --accent-dark: #8B5CF6;
+      --accent-light: #EDE9FE;
+      --text-primary: #2E3440;
+      --text-secondary: #6B7280;
+      --border: #E5E7EB;
+      --shadow: 0 4px 24px rgba(100,116,139,0.10);
+      --shadow-hover: 0 8px 32px rgba(100,116,139,0.18);
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Decorative blobs */
+    body::before {
+      content: '';
+      position: fixed;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(167,139,250,0.18) 0%, transparent 70%);
+      top: -100px; left: -100px;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(167,139,250,0.12) 0%, transparent 70%);
+      bottom: -80px; right: -80px;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .container {
+      display: flex;
+      width: 900px;
+      max-width: 95vw;
+      min-height: 560px;
+      background: var(--card);
+      border-radius: 24px;
+      box-shadow: var(--shadow-hover);
+      overflow: hidden;
+      animation: fadeUp 0.5s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Left panel */
+    .left-panel {
+      width: 42%;
+      background: linear-gradient(145deg, #c7d7e8 0%, #b8cee3 50%, #a9c2db 100%);
+      padding: 48px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .left-panel::before {
+      content: '';
+      position: absolute;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(167,139,250,0.25) 0%, transparent 70%);
+      top: -60px; right: -60px;
+      border-radius: 50%;
+    }
+
+    .logo {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.5px;
+      position: relative;
+      z-index: 1;
+    }
+    .logo span { color: var(--accent-dark); }
+
+    .left-content {
+      position: relative;
+      z-index: 1;
+    }
+    .left-content h2 {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.3;
+      margin-bottom: 14px;
+    }
+    .left-content p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+
+    .features {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+    .feature-dot {
+      width: 8px; height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Right panel */
+    .right-panel {
+      flex: 1;
+      padding: 48px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0;
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 32px;
+      width: fit-content;
+    }
+    .tab-btn {
+      padding: 8px 28px;
+      border: none;
+      border-radius: 9px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: transparent;
+      color: var(--text-secondary);
+    }
+    .tab-btn.active {
+      background: var(--card);
+      color: var(--text-primary);
+      box-shadow: 0 2px 8px rgba(100,116,139,0.12);
+    }
+
+    .form-section { display: none; }
+    .form-section.active { display: block; animation: fadeIn 0.3s ease; }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    h3 {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      margin-bottom: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      letter-spacing: 0.3px;
+    }
+    input {
+      width: 100%;
+      padding: 11px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      background: var(--card);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(167,139,250,0.15);
+    }
+    input::placeholder { color: #adb5bd; }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-family: 'Sora', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-top: 8px;
+      letter-spacing: 0.2px;
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(139,92,246,0.35);
+    }
+    .btn-primary:active { transform: translateY(0); }
+
+    .error-msg {
+      background: #fef2f2;
+      color: #ef4444;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .success-msg {
+      background: #f0fdf4;
+      color: #16a34a;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .loading { opacity: 0.7; pointer-events: none; }
+
+    @media (max-width: 640px) {
+      .left-panel { display: none; }
+      .right-panel { padding: 36px 28px; }
+      .container { width: 100%; border-radius: 0; min-height: 100vh; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Left Panel -->
+    <div class="left-panel">
+      <div class="logo">Insightia<span>.</span></div>
+      <div class="left-content">
+        <h2>Your AI Research Companion</h2>
+        <p>Discover, explore, and stay updated with the latest research tailored to your interests.</p>
+      </div>
+      <div class="features">
+        <div class="feature-item"><div class="feature-dot"></div> Personalized paper recommendations</div>
+        <div class="feature-item"><div class="feature-dot"></div> Ask AI questions over research</div>
+        <div class="feature-item"><div class="feature-dot"></div> Weekly curated digests</div>
+        <div class="feature-item"><div class="feature-dot"></div> Save & organize your reading list</div>
+      </div>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="right-panel">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('login')">Sign In</button>
+        <button class="tab-btn" onclick="switchTab('register')">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <div class="form-section active" id="login-section">
+        <h3>Welcome back</h3>
+        <p class="subtitle">Sign in to your Insightia account</p>
+        <div class="error-msg" id="login-error"></div>
+        <div class="success-msg" id="login-success"></div>
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="login-username" placeholder="Enter your username" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-password" placeholder="Enter your password" />
+        </div>
+        <button class="btn-primary" onclick="handleLogin()">Sign In</button>
+      </div>
+
+      <!-- Register Form -->
+      <div class="form-section" id="register-section">
+        <h3>Create account</h3>
+        <p class="subtitle">Join thousands of researchers on Insightia</p>
+        <div class="error-msg" id="register-error"></div>
+        <div class="success-msg" id="register-success"></div>
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="reg-username" placeholder="Choose a username" />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="reg-email" placeholder="Enter your email" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="reg-password" placeholder="Create a password" />
+        </div>
+        <button class="btn-primary" onclick="handleRegister()">Create Account</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API = 'http://localhost:8000/api';
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-btn').forEach((b, i) => {
+        b.classList.toggle('active', (tab === 'login' && i === 0) || (tab === 'register' && i === 1));
+      });
+      document.getElementById('login-section').classList.toggle('active', tab === 'login');
+      document.getElementById('register-section').classList.toggle('active', tab === 'register');
+    }
+
+    function showMsg(id, msg, type = 'error') {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.style.display = 'block';
+      setTimeout(() => el.style.display = 'none', 4000);
+    }
+
+    async function handleLogin() {
+      const username = document.getElementById('login-username').value.trim();
+      const password = document.getElementById('login-password').value;
+      if (!username || !password) return showMsg('login-error', 'Please fill in all fields.');
+
+      const btn = document.querySelector('#login-section .btn-primary');
+      btn.textContent = 'Signing in...'; btn.classList.add('loading');
+
+      try {
+        const res = await fetch(`${API}/token/`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          localStorage.setItem('access', data.access);
+          localStorage.setItem('refresh', data.refresh);
+          showMsg('login-success', 'Login successful! Redirecting...', 'success');
+          setTimeout(() => window.location.href = 'feed.html', 1000);
+        } else {
+          showMsg('login-error', data.detail || 'Invalid credentials.');
+        }
+      } catch (e) {
+        showMsg('login-error', 'Could not connect to server.');
+      } finally {
+        btn.textContent = 'Sign In'; btn.classList.remove('loading');
+      }
+    }
+
+    async function handleRegister() {
+      const username = document.getElementById('reg-username').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const password = document.getElementById('reg-password').value;
+      if (!username || !email || !password) return showMsg('register-error', 'Please fill in all fields.');
+
+      const btn = document.querySelector('#register-section .btn-primary');
+      btn.textContent = 'Creating...'; btn.classList.add('loading');
+
+      try {
+        const res = await fetch(`${API}/register/`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, email, password })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          showMsg('register-success', 'Account created! Please sign in.', 'success');
+          // auto switch to login
+          setTimeout(() => switchTab('login'), 1500);
+        } else {
+          const msg = Object.values(data).flat().join(' ');
+          showMsg('register-error', msg || 'Registration failed.');
+        }
+      } catch (e) {
+        showMsg('register-error', 'Could not connect to server.');
+      } finally {
+        btn.textContent = 'Create Account'; btn.classList.remove('loading');
+      }
+    }
+
+    // Allow Enter key
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        if (document.getElementById('login-section').classList.contains('active')) handleLogin();
+        else handleRegister();
+      }
+    });
+
+    // Redirect if already logged in
+    if (localStorage.getItem('access')) window.location.href = 'feed.html';
+  </script>
+</body>
+</html>
